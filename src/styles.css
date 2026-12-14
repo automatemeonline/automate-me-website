@@ -1,0 +1,1084 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Tech/AI palette — Midnight · Navy · Teal · Electric · Platinum · Porcelain */
+  --color-midnight: var(--midnight);
+  --color-midnight-2: var(--midnight-2);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-teal: var(--teal);
+  --color-electric: var(--electric);
+  --color-electric-dim: var(--electric-dim);
+  --color-platinum: var(--platinum);
+  --color-porcelain: var(--porcelain);
+
+  /* Legacy aliases — keep other routes working */
+  --color-teal-bright: var(--electric);
+  --color-teal-light: var(--electric-dim);
+  --color-ink: var(--midnight);
+  --color-ink-2: var(--midnight-2);
+  --color-paper: var(--platinum);
+  --color-paper-deep: var(--porcelain);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Tech/AI brand values — exactly matched to #0f1920 */
+  --midnight: #0f1920;
+  --midnight-2: #14202a;
+  --navy: #333f5d;
+  --navy-light: #415075;
+  --teal: #487578;
+  --electric: #54d6c5;
+  --electric-dim: #3db8a8;
+  --platinum: #dce5e7;
+  --porcelain: #f7f8fa;
+
+  /* Legacy raw aliases */
+  --ink: var(--midnight);
+  --ink-2: var(--midnight-2);
+  --paper: var(--platinum);
+  --paper-deep: var(--porcelain);
+  --teal-bright: var(--electric);
+  --teal-light: var(--electric-dim);
+
+  /* Tech-dark default theme */
+  --background: var(--midnight);
+  --foreground: var(--platinum);
+  --card: oklch(1 0 0 / 0.04);
+  --card-foreground: var(--platinum);
+  --popover: oklch(0.25 0.03 234.3);
+  --popover-foreground: var(--platinum);
+  --primary: var(--electric);
+  --primary-foreground: var(--midnight);
+  --secondary: oklch(1 0 0 / 0.06);
+  --secondary-foreground: var(--platinum);
+  --muted: oklch(1 0 0 / 0.05);
+  --muted-foreground: oklch(0.72 0.028 200);
+  --accent: var(--electric);
+  --accent-foreground: var(--midnight);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: var(--platinum);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.09);
+  --ring: var(--electric);
+}
+
+.dark {
+  --background: var(--midnight);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family:
+      "Manrope",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.022em;
+  }
+
+  .font-display {
+    font-family: "Space Grotesk", "Playfair Display", sans-serif;
+  }
+
+  .font-mono {
+    font-family: "Space Grotesk", ui-monospace, monospace;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   OBSIDIAN CIRCUIT — luxury tech/AI design system
+   One continuous canvas. Depth drifts through midnight → navy →
+   teal → midnight. Sections are transparent; rhythm comes from
+   localized radial glows that fade to nothing at the edges, so
+   there are never any hard seams. Electric teal is the lone signal.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* The continuous page canvas — sits on the home wrapper */
+.page-aura {
+  position: relative;
+  overflow-x: clip;
+  background-color: #0f1920;
+  background:
+    /* soft radial accents that drift deeper in the page, well clear of the hero transition */
+    radial-gradient(110% 36% at 50% 34%, rgba(72, 117, 120, 0.12), transparent 64%),
+    radial-gradient(120% 40% at 50% 60%, rgba(51, 63, 93, 0.2), transparent 64%),
+    radial-gradient(110% 38% at 50% 86%, rgba(84, 214, 197, 0.06), transparent 64%),
+    /* one continuous vertical drift starting precisely with #0f1920 at the top and through Section 2 */
+    linear-gradient(
+        180deg,
+        #0f1920 0%,
+        #0f1920 22%,
+        #141d27 34%,
+        #18232e 46%,
+        #131d27 58%,
+        #172330 70%,
+        #131c26 82%,
+        #0f1920 100%
+      );
+}
+
+/* Hero photograph — a CSS background layer (not an <img>) so the crop can be
+   offset below the header without the photo scaling up to fill the section.
+   The top offset leaves clean #0f1920 space under the nav; the top fade
+   blends the photo edge into it. */
+.hero-photo {
+  position: absolute;
+  inset-inline: 0;
+  top: 4.5rem;
+  bottom: 0;
+  background-image: url("https://vibe.filesafe.space/1796405430449183583/attachments/3f394f0d-a4a8-48a8-94c1-a4377ff1e364.jpg");
+  background-size: cover;
+  background-position: 78% 26%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    top: 6.5rem;
+    background-position: 82% 24%;
+  }
+}
+
+/* Hero → canvas seam: dissolves the hero photograph cleanly into #0f1920
+   so the bottom of the hero and the start of Section 2 share the exact same #0f1920 base */
+.hero-fade-bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 25, 32, 0) 0%,
+    rgba(15, 25, 32, 0.25) 25%,
+    rgba(15, 25, 32, 0.65) 55%,
+    rgba(15, 25, 32, 0.92) 80%,
+    #0f1920 100%
+  );
+}
+.hero-fade-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 10rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 25, 32, 0.85) 0%,
+    rgba(15, 25, 32, 0.4) 50%,
+    transparent 100%
+  );
+}
+
+/* ── Sections: transparent, only internal localized glow ── */
+/* Sections never clip — their glows bleed into the neighbours so the
+   colour change between sections is a gradient, never a hard edge. */
+.sect {
+  position: relative;
+}
+.sect > .glow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 9999px;
+  filter: blur(130px);
+  will-change: transform;
+}
+.glow-navy {
+  background: radial-gradient(circle at 50% 50%, oklch(0.371 0.057 253.2 / 0.5), transparent 70%);
+}
+.glow-teal {
+  background: radial-gradient(circle at 50% 50%, oklch(0.531 0.061 197 / 0.4), transparent 70%);
+}
+.glow-electric {
+  background: radial-gradient(circle at 50% 50%, oklch(0.8 0.133 182.9 / 0.3), transparent 70%);
+}
+
+/* ── Circuit grid — refined, animated pulse ── */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.8 0.133 182.9 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.8 0.133 182.9 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  /* Fades out on every edge — the texture dissolves instead of stopping */
+  mask-image:
+    radial-gradient(150% 110% at 50% 40%, black 15%, transparent 82%),
+    linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-grid-fine {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Hairline divider with electric sweep (smooth section breath) ── */
+.hairline {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.8 0.133 182.9 / 0.18) 30%,
+    oklch(0.8 0.133 182.9 / 0.28) 50%,
+    oklch(0.8 0.133 182.9 / 0.18) 70%,
+    transparent
+  );
+  overflow: hidden;
+}
+.hairline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  animation: hairlineSweep 6s ease-in-out infinite;
+}
+@keyframes hairlineSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+/* ── Shimmer text gradient ── */
+.shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--electric) 0%,
+    var(--teal) 45%,
+    var(--platinum) 70%,
+    var(--electric) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerMove 7s linear infinite;
+}
+.shimmer-teal {
+  background: linear-gradient(
+    110deg,
+    var(--electric) 0%,
+    var(--electric-dim) 55%,
+    var(--teal) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerMove 5s linear infinite;
+}
+@keyframes shimmerMove {
+  to {
+    background-position: 220% center;
+  }
+}
+
+/* ── Panel — refined glass with gradient hairline border ── */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.045) 0%, oklch(1 0 0 / 0.012) 100%);
+  border: 1px solid oklch(0.8 0.133 182.9 / 0.14);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.3),
+    0 30px 70px -48px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+.panel-glow {
+  box-shadow:
+    0 0 0 1px oklch(0.8 0.133 182.9 / 0.22),
+    0 0 50px -12px oklch(0.8 0.133 182.9 / 0.3),
+    0 30px 80px -42px rgba(0, 0, 0, 0.8);
+}
+.panel-hover:hover {
+  border-color: oklch(0.8 0.133 182.9 / 0.4);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 44px 90px -44px oklch(0.8 0.133 182.9 / 0.22);
+  transform: translateY(-6px);
+}
+
+/* Top accent bar for cards */
+.accent-bar {
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  opacity: 0.5;
+  transition:
+    opacity 0.4s ease,
+    left 0.4s ease,
+    right 0.4s ease;
+}
+.panel-hover:hover .accent-bar {
+  opacity: 1;
+  left: 6%;
+  right: 6%;
+}
+
+/* ── Blue panels (calculator) — slate-navy surfaces ── */
+.panel-blue {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(84, 214, 197, 0.1), transparent 58%),
+    linear-gradient(160deg, #2a3450 0%, var(--navy) 46%, #3c4a6d 100%);
+  border: 1px solid oklch(0.8 0.133 182.9 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 1px rgba(0, 0, 0, 0.35),
+    0 34px 74px -46px rgba(0, 0, 0, 0.9);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+.panel-blue-glow {
+  border-color: oklch(0.8 0.133 182.9 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 1px oklch(0.8 0.133 182.9 / 0.18),
+    0 0 60px -14px oklch(0.8 0.133 182.9 / 0.32),
+    0 34px 80px -42px rgba(0, 0, 0, 0.85);
+}
+
+/* ── Animated glowing border around columns ── */
+@keyframes borderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animated-border-col {
+  position: relative;
+  border-radius: 1.125rem;
+  padding: 1.5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.animated-border-beam {
+  position: absolute;
+  inset: -150%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 65deg,
+    var(--electric) 105deg,
+    rgba(72, 117, 120, 0.9) 140deg,
+    transparent 180deg,
+    transparent 245deg,
+    var(--electric) 285deg,
+    rgba(51, 63, 93, 0.9) 325deg,
+    transparent 360deg
+  );
+  animation: borderRotate 7s linear infinite;
+}
+.animated-border-col-alt .animated-border-beam {
+  animation: borderRotate 9s linear infinite reverse;
+}
+
+/* ── Porcelain panel — off-white surface for contrast sections ── */
+.panel-porcelain {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(84, 214, 197, 0.16), transparent 58%),
+    radial-gradient(100% 80% at 0% 100%, rgba(51, 63, 93, 0.08), transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, var(--porcelain) 42%, var(--platinum) 100%);
+  border: 1px solid rgba(51, 63, 93, 0.12);
+  color: var(--navy);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 25, 32, 0.12),
+    0 34px 80px -44px rgba(15, 25, 32, 0.75);
+}
+
+/* ── Client reviews widget (embedded reputation iframe) ──
+   The widget script listens for postMessage and sets the iframe height,
+   so no CSS min-height here — it would override the script's sizing. */
+.review-widget-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.review-widget-shell .lc_reviews_widget {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   OUR APPROACH — right showcase panel
+   Float-based layout: the artwork floats right and the copy wraps
+   around it via shape-outside, so the paragraph can reach under the
+   lower-left of the artwork. Everything for this panel lives in
+   this block — tune the variables at the top.
+   ═══════════════════════════════════════════════════════════════ */
+.approach-panel {
+  /* ── Matched to reference screenshot ── */
+  --panel-radius: 36px;
+  --panel-min-h: 580px;
+  --art-width: 54%;
+  --art-pull-y: -18px;
+  --art-pull-x: -18px;
+  --pad-top: 64px;
+  --pad-bottom: 64px;
+  --pad-x: 52px;
+  --step-ink: #333f5d;
+  --step-accent: #333f5d;
+
+  /* Contain the float without preventing the text from wrapping */
+  display: flow-root;
+  overflow: clip;
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: var(--panel-min-h);
+  border-radius: var(--panel-radius);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  color: var(--step-ink);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(115deg, #f2f3fb 0%, #e6f6f4 60%, #e1f8f3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 8px rgba(15, 25, 32, 0.08),
+    0 30px 70px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* Artwork — floats right in upper quadrant */
+.approach-art {
+  float: right;
+  width: var(--art-width);
+  height: auto;
+  margin: var(--art-pull-y) var(--art-pull-x) 0 20px;
+  /* Shape allows paragraph to flow naturally below artwork */
+  shape-outside: polygon(10% 0, 100% 0, 100% 100%, 35% 100%, 35% 60%, 10% 60%);
+  shape-margin: 16px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Copy — vertically centered block */
+.approach-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--panel-min-h) - var(--pad-top) - var(--pad-bottom));
+}
+
+.approach-step {
+  margin: 0 0 24px;
+  color: var(--step-accent);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.approach-headline {
+  margin: 0 0 22px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.35rem, 3.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--step-ink);
+  max-width: 26rem;
+}
+
+.approach-desc {
+  max-width: 25rem;
+  margin: 0;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--step-ink) 85%, transparent);
+}
+
+/* Fallback: pre-rendered card graphic that already contains its own copy */
+.approach-panel--card {
+  display: flex;
+  padding: 0;
+}
+.approach-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .approach-panel {
+    padding: 48px 24px;
+  }
+  .approach-copy {
+    min-height: 0;
+  }
+  .approach-art {
+    float: none;
+    display: block;
+    width: min(100%, 620px);
+    margin: 0 auto 28px;
+    shape-outside: none;
+  }
+  .approach-step {
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+  }
+  .approach-headline {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    line-height: 1.05;
+  }
+  .approach-desc {
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    line-height: 1.5;
+  }
+}
+
+/* ── Auto-advance progress rail (Our Approach) ── */
+@keyframes stepProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Nodes & connectors (circuit language) ── */
+.node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--electric);
+  box-shadow: 0 0 12px oklch(0.8 0.133 182.9 / 0.8);
+}
+.node-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    oklch(0.8 0.133 182.9 / 0.1),
+    oklch(0.8 0.133 182.9 / 0.5),
+    oklch(0.8 0.133 182.9 / 0.1)
+  );
+}
+.num-tag {
+  font-family: "Space Grotesk", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--electric);
+  font-weight: 600;
+}
+
+/* ── Connected track (Section 2): travelling light + breathing nodes ── */
+.track-line {
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(51, 63, 93, 0.3) 0%,
+    rgba(51, 63, 93, 0.95) 18%,
+    rgba(51, 63, 93, 0.95) 82%,
+    rgba(51, 63, 93, 0.3) 100%
+  );
+}
+.track-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  animation: trackSweepX 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes trackSweepX {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(520%);
+    opacity: 0;
+  }
+}
+
+.track-line-v {
+  background: linear-gradient(
+    180deg,
+    rgba(51, 63, 93, 0.3) 0%,
+    rgba(51, 63, 93, 0.95) 18%,
+    rgba(51, 63, 93, 0.95) 82%,
+    rgba(51, 63, 93, 0.3) 100%
+  );
+}
+.track-line-v::after {
+  width: 100%;
+  height: 24%;
+  background: linear-gradient(180deg, transparent, var(--electric), transparent);
+  animation: trackSweepY 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes trackSweepY {
+  0% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+.track-node {
+  background-color: var(--midnight);
+  border-color: var(--navy);
+  animation: nodeBreathe 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.track-node::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1px solid rgba(84, 214, 197, 0.55);
+  animation: nodeRing 3.6s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes nodeBreathe {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(51, 63, 93, 0.55);
+    border-color: var(--navy);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(84, 214, 197, 0.4);
+    border-color: color-mix(in oklab, var(--navy) 65%, var(--electric));
+  }
+}
+@keyframes nodeRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.track-core {
+  background-color: var(--navy);
+  animation: corePulse 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes corePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(84, 214, 197, 0);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 10px 1px rgba(84, 214, 197, 0.5);
+    transform: scale(1.15);
+  }
+}
+
+/* Number sitting inside each glowing node */
+.track-num {
+  font-family: "Space Grotesk", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--electric);
+  text-shadow: 0 0 12px rgba(84, 214, 197, 0.6);
+  animation: numGlow 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes numGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── Conic shimmer ring (hero) ── */
+.conic-ring {
+  background: conic-gradient(
+    from 0deg,
+    oklch(0.8 0.133 182.9 / 0),
+    oklch(0.8 0.133 182.9 / 0.45),
+    oklch(0.371 0.057 253.2 / 0.4),
+    oklch(0.8 0.133 182.9 / 0)
+  );
+  animation: spinSlow 18s linear infinite;
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Floating / drift ── */
+.float-slow {
+  animation: floaty 6s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.4;
+  will-change: transform;
+  pointer-events: none;
+}
+@keyframes drift1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4rem, 3rem) scale(1.08);
+  }
+}
+@keyframes drift2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate(-5rem, 4rem) scale(0.95);
+  }
+}
+
+/* ── Scan line ── */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(2400%);
+    opacity: 0;
+  }
+}
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(0.8 0.133 182.9 / 0.4), transparent);
+  animation: scanline 9s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Data pulse */
+@keyframes dataPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+.data-pulse {
+  animation: dataPulse 2.5s ease-in-out infinite;
+}
+
+/* Range slider */
+input[type="range"] {
+  accent-color: var(--electric);
+}
+
+/* ── Legacy compat (other routes) ── */
+.tech-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.8 0.133 182.9 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.8 0.133 182.9 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(140% 100% at 50% 40%, black 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(140% 100% at 50% 40%, black 20%, transparent 85%);
+  pointer-events: none;
+}
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.8 0.133 182.9 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.8 0.133 182.9 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+.glass {
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.05) 0%, oklch(1 0 0 / 0.015) 100%);
+  border: 1px solid oklch(0.8 0.133 182.9 / 0.12);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.3),
+    0 30px 64px -42px rgba(0, 0, 0, 0.8);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+.glass:hover {
+  border-color: oklch(0.8 0.133 182.9 / 0.35);
+  transform: translateY(-5px);
+}
+.glow-ring {
+  box-shadow:
+    0 0 0 1px oklch(0.8 0.133 182.9 / 0.2),
+    0 0 40px -10px oklch(0.8 0.133 182.9 / 0.3),
+    0 28px 80px -40px rgba(0, 0, 0, 0.7);
+}
+.text-grad {
+  background: linear-gradient(110deg, var(--electric) 0%, var(--teal) 50%, var(--platinum) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerMove 7s linear infinite;
+}
+.text-grad-electric {
+  background: linear-gradient(
+    110deg,
+    var(--electric) 0%,
+    var(--electric-dim) 60%,
+    var(--teal) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerMove 5s linear infinite;
+}
+.section-midnight,
+.section-navy-glow,
+.section-electric-glow,
+.section-ink,
+.section-ink-after-teal,
+.section-ink-after-navy,
+.section-navy {
+  position: relative;
+  overflow: hidden;
+  color: var(--platinum);
+  background: var(--midnight);
+}
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+  pointer-events: none;
+}
+.aurora-spin {
+  animation: spinSlow 26s linear infinite;
+}
+.ribbon-flow {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 5;
+  background: oklch(0.8 0.133 182.9 / 0.06);
+}
+.ribbon-flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  animation: hairlineSweep 5s ease-in-out infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 34s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER — opaque deep-navy surface
+   Sits above the fixed circuit grid so no texture shows through,
+   and blends out of the page canvas with a soft top fade.
+   ═══════════════════════════════════════════════════════════════ */
+.footer-surface {
+  position: relative;
+  isolation: isolate;
+  color: var(--platinum);
+  background:
+    radial-gradient(110% 80% at 8% 0%, rgba(84, 214, 197, 0.1), transparent 55%),
+    radial-gradient(90% 70% at 92% 100%, rgba(51, 63, 93, 0.45), transparent 62%),
+    linear-gradient(180deg, #1c2942 0%, #1c2942 28%, #151b25 100%);
+}
+.footer-top-fade {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 7rem;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #0f1920 0%,
+    rgba(15, 25, 32, 0.78) 26%,
+    rgba(15, 25, 32, 0.3) 62%,
+    transparent 100%
+  );
+}
+/* Subtle top hairline on the footer — same weight as the header's bottom border */
+.footer-top-border {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--electric) 15%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .marquee-track,
+  .shimmer,
+  .shimmer-teal,
+  .text-grad,
+  .text-grad-electric,
+  .float-slow,
+  .aurora-spin,
+  .conic-ring,
+  .scanline,
+  .data-pulse,
+  .hairline::after,
+  .ribbon-flow::after,
+  .track-line::after,
+  .track-line-v::after,
+  .track-node,
+  .track-node::before,
+  .track-core,
+  .track-num {
+    animation: none !important;
+  }
+}
