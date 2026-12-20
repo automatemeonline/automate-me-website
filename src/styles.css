@@ -168,25 +168,26 @@
       );
 }
 
-/* Hero photograph — a CSS background layer (not an <img>) so the crop can be
-   offset below the header without the photo scaling up to fill the section.
-   The top offset leaves clean #0f1920 space under the nav; the top fade
-   blends the photo edge into it. */
+/* Hero photograph — a CSS background layer (not an <img>) that runs to the
+   very top of the page, sitting behind the transparent navigation. The top
+   fade keeps the nav legible over the photo. */
 .hero-photo {
   position: absolute;
   inset-inline: 0;
-  top: 4.5rem;
-  bottom: 0;
-  background-image: url("https://vibe.filesafe.space/1796405430449183583/attachments/3f394f0d-a4a8-48a8-94c1-a4377ff1e364.jpg");
+  /* Offset below the fixed header so the founders sit clear of the navigation */
+  top: 3rem;
+  bottom: -3rem;
+  background-image: url("https://vibe.filesafe.space/1796405430449183583/attachments/54b2a5a0-5cd1-444c-9c95-7a313cc825fe.jpg");
   background-size: cover;
-  background-position: 78% 26%;
+  background-position: 78% 30%;
   background-repeat: no-repeat;
   pointer-events: none;
 }
 @media (min-width: 1024px) {
   .hero-photo {
-    top: 6.5rem;
-    background-position: 82% 24%;
+    background-position: 82% 28%;
+    top: 4.5rem;
+    bottom: -4.5rem;
   }
 }
 
@@ -335,6 +336,23 @@
   -webkit-text-fill-color: transparent;
   animation: shimmerMove 5s linear infinite;
 }
+
+/* Accent word treatment — solid electric with a breathing glow.
+   Stays on-brand and high-contrast at every frame (unlike a moving
+   gradient, which drifts through washed-out white). */
+.accent-glow {
+  color: var(--electric);
+  animation: accentGlow 4.5s ease-in-out infinite;
+}
+@keyframes accentGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 18px rgba(84, 214, 197, 0.22);
+  }
+  50% {
+    text-shadow: 0 0 36px rgba(84, 214, 197, 0.55);
+  }
+}
 @keyframes shimmerMove {
   to {
     background-position: 220% center;
@@ -414,6 +432,15 @@
     0 34px 80px -42px rgba(0, 0, 0, 0.85);
 }
 
+/* Number badge straddling a card's top edge — blue gradient disc.
+   No box-shadow here: the white ring/shadow come from Tailwind utilities
+   on the element, and an unlayered box-shadow would override them. */
+.step-num-badge {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(84, 214, 197, 0.28), transparent 62%),
+    linear-gradient(160deg, #2a3450 0%, var(--navy) 46%, #3c4a6d 100%);
+}
+
 /* ── Animated glowing border around columns ── */
 @keyframes borderRotate {
   0% {
@@ -451,6 +478,90 @@
 }
 .animated-border-col-alt .animated-border-beam {
   animation: borderRotate 9s linear infinite reverse;
+}
+
+/* ── Social feed scroll — Facebook/Instagram "discovery" card ──
+   Ghost posts drift upward behind a pinned sponsored card, so the
+   card reads as the thing that stops the scroll. */
+@keyframes feedScrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+.feed-scroll-track {
+  animation: feedScrollUp 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes adStopPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 30px -14px rgba(15, 25, 32, 0.5);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 0 3px oklch(0.8 0.133 182.9 / 0.35),
+      0 16px 38px -14px rgba(15, 25, 32, 0.55);
+  }
+}
+.ad-stop-card {
+  animation: adStopPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes engagementPop {
+  0%,
+  55% {
+    opacity: 0.4;
+    transform: translateY(3px) scale(0.92);
+  }
+  78%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.engagement-pop {
+  animation: engagementPop 4.5s ease-in-out infinite;
+}
+
+/* ── Campaign flow connector & border tracing (sequential trace) ── */
+@keyframes tracePerimeter {
+  0% {
+    stroke-dashoffset: 65;
+  }
+  100% {
+    stroke-dashoffset: -35;
+  }
+}
+.animate-trace-perimeter {
+  animation: tracePerimeter 1.4s cubic-bezier(0.3, 0, 0.25, 1) forwards;
+  will-change: stroke-dashoffset;
+}
+
+@keyframes flowPulse {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+.flow-pulse {
+  animation: flowPulse 2.6s linear infinite;
+  will-change: transform;
 }
 
 /* ── Porcelain panel — off-white surface for contrast sections ── */
@@ -641,12 +752,16 @@
     oklch(0.8 0.133 182.9 / 0.1)
   );
 }
-.num-tag {
-  font-family: "Space Grotesk", monospace;
+/* Canonical section label — every eyebrow uses this exact font, size & case */
+.num-tag,
+.sect-label {
+  font-family: "Space Grotesk", ui-monospace, monospace;
   font-size: 11px;
-  letter-spacing: 0.2em;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--electric);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ── Connected track (Section 2): travelling light + breathing nodes ── */
@@ -1078,7 +1193,161 @@ input[type="range"] {
   .track-node,
   .track-node::before,
   .track-core,
-  .track-num {
+  .track-num,
+  .feed-scroll-track,
+  .ad-stop-card,
+  .engagement-pop,
+  .flow-pulse {
+    animation: none !important;
+  }
+}
+
+/* ── Marketing Compass — step transition ── */
+@keyframes compassIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.compass-in {
+  animation: compassIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-in {
+    animation: none !important;
+  }
+}
+
+/* Manrope's space glyph is very narrow at small bold sizes — restore legibility */
+.word-space {
+  word-spacing: 0.14em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ABOUT — mission band scrim
+   Full-bleed photograph with the emotional copy sitting in the
+   dark left third of the image. The scrim dissolves into the page
+   canvas at the top and bottom so there is no hard seam.
+   ═══════════════════════════════════════════════════════════════ */
+.mission-band-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 25, 32, 0.97) 0%,
+      rgba(15, 25, 32, 0.94) 40%,
+      rgba(15, 25, 32, 0.72) 56%,
+      rgba(15, 25, 32, 0.18) 78%,
+      rgba(15, 25, 32, 0.04) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 25, 32, 1) 0%,
+      rgba(15, 25, 32, 0.82) 7%,
+      rgba(15, 25, 32, 0) 22%,
+      rgba(15, 25, 32, 0) 76%,
+      rgba(15, 25, 32, 0.82) 93%,
+      rgba(15, 25, 32, 1) 100%
+    );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CRM — interactive customer journey
+   A continuous teal rail connects every stage; light sweeps along
+   it while small signals travel between the nodes.
+   ═══════════════════════════════════════════════════════════════ */
+.journey-rail {
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(51, 63, 93, 0.25) 0%,
+    rgba(84, 214, 197, 0.5) 50%,
+    rgba(51, 63, 93, 0.25) 100%
+  );
+}
+.journey-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 16%;
+  background: linear-gradient(90deg, transparent, var(--electric), transparent);
+  animation: journeySweep 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes journeySweep {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(640%);
+    opacity: 0;
+  }
+}
+
+.journey-signal {
+  position: absolute;
+  top: -2.5px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--electric);
+  box-shadow: 0 0 10px 2px rgba(84, 214, 197, 0.75);
+  opacity: 0;
+  animation: journeySignal 5.2s linear infinite;
+}
+@keyframes journeySignal {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.journey-halo {
+  animation: journeyHalo 2.6s ease-out infinite;
+}
+@keyframes journeyHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-rail::after,
+  .journey-signal,
+  .journey-halo {
     animation: none !important;
   }
 }
