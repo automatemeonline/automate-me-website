@@ -1,25 +1,21 @@
-# AutomateMe® Website
+# Welcome to your AI Studio project
 
-Marketing, technology, and automation agency website built with TanStack Start.
+This project was built with AI Studio.
 
 ## Development
 
-You need Node.js and npm (or bun).
+Prefer working locally? You need Node.js and npm.
 
 ```sh
+git clone <this-repository-url>
+cd <repository-name>
 npm i
 npm run dev
-```
-
-Build for production:
-
-```sh
-npm run build
 ```
 
 ## Built with
 
 - TanStack Start
 - TypeScript
-- React 19
-- Tailwind CSS v4
+- React
+- Tailwind CSS
